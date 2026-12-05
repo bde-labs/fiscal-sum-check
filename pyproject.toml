@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fiscal-sum-check"
+version = "0.1.0"
+description = "Offline checker verifying published totals and cross-table sums in U.S. Treasury Fiscal Data API JSON exports."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["treasury", "fintech", "data-integrity", "json", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+fiscal-sum-check = "fiscal_sum_check.__main__:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/fiscal-sum-check"
+Repository = "https://github.com/bde-labs/fiscal-sum-check"
+Issues = "https://github.com/bde-labs/fiscal-sum-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["fiscal_sum_check*"]

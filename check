@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Run the tests and a small command line smoke test. Offline; writes no files.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+
+python3 -B -m unittest -q tests.test_fiscal_sum_check
+
+set +e
+err=$(python3 -B -m fiscal_sum_check 2>&1 >/dev/null)
+code=$?
+set -e
+expected="error: no FILE given
+usage: python3 -B -m fiscal_sum_check [--json] FILE..."
+if [ "$code" -ne 2 ] || [ "$err" != "$expected" ]; then
+    echo "check: FAIL (usage run gave exit $code)" >&2
+    exit 1
+fi
+
+set +e
+out=$(python3 -B -m fiscal_sum_check no-such-file.json)
+code=$?
+set -e
+if [ "$code" -ne 2 ] || [ "$(printf '%s\n' "$out" | head -n 1)" != "no-such-file.json - - input error: cannot read the file" ]; then
+    echo "check: FAIL (missing file run gave exit $code)" >&2
+    exit 1
+fi
+
+echo "check: OK"
